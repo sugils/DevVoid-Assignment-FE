@@ -1,0 +1,169 @@
+/**
+ * Task Card Styles - Dark Purple Theme
+ */
+
+.task-card {
+  background: #0B0A14;
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 4px solid #A855F7;
+  border: 1px solid rgba(200, 182, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #9333EA 0%, #DB2777 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
+  transform: translateY(-2px);
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.task-card:hover::before {
+  transform: scaleX(1);
+}
+
+.task-card.dragging {
+  opacity: 0.5;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+  transform: rotate(3deg) scale(1.05);
+  border-left-color: #DB2777;
+}
+
+/* Drag Handle */
+.task-drag-handle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: rgba(200, 182, 255, 0.4);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  cursor: grab;
+  z-index: 2;
+}
+
+.task-card:hover .task-drag-handle {
+  opacity: 1;
+}
+
+.task-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Task Header */
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  gap: 12px;
+  padding-right: 28px;
+}
+
+.task-card-header h4 {
+  font-size: 1rem;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  word-break: break-word;
+  flex: 1;
+}
+
+.task-delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.1);
+  border: none;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  color: #EF4444;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.task-card:hover .task-delete-btn {
+  opacity: 1;
+}
+
+.task-delete-btn:hover {
+  background: #EF4444;
+  color: white;
+  transform: scale(1.1);
+}
+
+.task-delete-btn:active {
+  transform: scale(0.95);
+}
+
+/* Task Description */
+.task-description {
+  color: #C8B6FF;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 10px 0;
+  word-break: break-word;
+}
+
+/* Task Footer */
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(200, 182, 255, 0.1);
+}
+
+.task-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: rgba(200, 182, 255, 0.6);
+}
+
+.task-date svg {
+  flex-shrink: 0;
+  color: #A855F7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .task-drag-handle {
+    opacity: 1;
+  }
+  
+  .task-delete-btn {
+    opacity: 1;
+  }
+
+  .task-card-header h4 {
+    font-size: 0.95rem;
+  }
+
+  .task-description {
+    font-size: 0.85rem;
+  }
+}

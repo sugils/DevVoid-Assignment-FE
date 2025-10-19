@@ -1,0 +1,243 @@
+/**
+ * Kanban Board Styles - Dark Purple Theme
+ */
+
+.kanban-board-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* No Project Selected */
+.no-project-selected {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #151327;
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 60px 40px;
+  border: 2px solid rgba(200, 182, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.empty-state-content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.no-project-selected .empty-icon {
+  color: rgba(200, 182, 255, 0.3);
+  margin-bottom: 32px;
+  opacity: 0.5;
+}
+
+.no-project-selected h2 {
+  font-size: 2rem;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.no-project-selected p {
+  font-size: 1.1rem;
+  color: #C8B6FF;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: rgba(168, 85, 247, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  font-weight: 500;
+  color: #FFFFFF;
+  width: 100%;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  background: rgba(168, 85, 247, 0.15);
+  transform: translateX(8px);
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.feature-icon {
+  color: #A855F7;
+  flex-shrink: 0;
+}
+
+/* Board Header Card */
+.board-header-card {
+  background: #151327;
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 24px;
+  border: 2px solid rgba(200, 182, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.board-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.board-info h2 {
+  font-size: 1.75rem;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.board-description {
+  color: #C8B6FF;
+  margin: 0 0 12px 0;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.board-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: #C8B6FF;
+  font-weight: 500;
+  padding: 6px 12px;
+  background: rgba(168, 85, 247, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.stat-item svg {
+  color: #A855F7;
+}
+
+.ai-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ai-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+/* Board Columns Container */
+.board-columns-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 16px;
+}
+
+/* Custom Scrollbar for Columns */
+.board-columns-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board-columns-container::-webkit-scrollbar-track {
+  background: rgba(21, 19, 39, 0.5);
+  border-radius: 10px;
+}
+
+.board-columns-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #9333EA 0%, #DB2777 100%);
+  border-radius: 10px;
+}
+
+.board-columns-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #DB2777 0%, #9333EA 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .board-header-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .ai-toggle-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .kanban-board-container {
+    gap: 16px;
+  }
+
+  .board-header-card {
+    padding: 20px;
+  }
+  
+  .board-info h2 {
+    font-size: 1.5rem;
+  }
+  
+  .board-columns-container {
+    flex-direction: column;
+    overflow-x: visible;
+    overflow-y: auto;
+  }
+  
+  .features-list {
+    align-items: stretch;
+  }
+
+  .feature-item {
+    transform: none !important;
+  }
+
+  .no-project-selected {
+    padding: 40px 24px;
+  }
+
+  .no-project-selected h2 {
+    font-size: 1.5rem;
+  }
+
+  .no-project-selected p {
+    font-size: 1rem;
+  }
+}
